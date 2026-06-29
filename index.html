@@ -1,0 +1,36 @@
+# Auto Letter Creator
+
+template = """
+Date: {date}
+
+Dear {name},
+
+We are pleased to inform you that {message}.
+
+Thank you for your support.
+
+Sincerely,
+{sender}
+"""
+
+# User inputs
+name = input("Enter recipient name: ")
+date = input("Enter date: ")
+message = input("Enter message: ")
+sender = input("Enter sender name: ")
+
+# Create letter
+letter = template.format(
+    date=date,
+    name=name,
+    message=message,
+    sender=sender
+)
+
+# Save to file
+filename = f"{name.replace(' ', '_')}_Letter.txt"
+with open(filename, "w") as file:
+    file.write(letter)
+
+print(f"Letter created successfully: {filename}")
+print(letter)
